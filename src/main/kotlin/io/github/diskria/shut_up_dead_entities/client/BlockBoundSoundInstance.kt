@@ -18,10 +18,10 @@ class BlockBoundSoundInstance(
     private val isAlive: () -> Boolean,
 ) : AbstractTickableSoundInstance(event, source, RandomSource.create(seed)) {
 
-    private val initialVolume: Float = volume
-    private val initialPitch: Float = pitch
-    private var fadeOutTicks: Int = ShutUpDeadEntitiesMod.FADE_OUT_TICKS
-    private var isFadingOut: Boolean = false
+    private val initialVolume = volume
+    private val initialPitch = pitch
+    private var fadeOutTicks = ShutUpDeadEntitiesMod.FADE_OUT_TICKS
+    private var isFadingOut = false
 
     init {
         this.volume = volume

@@ -12,13 +12,13 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import org.spongepowered.asm.mixin.injection.At
 
-@KMixin(EntityBoundSoundInstance::class, Side.Client, InitStrategy.Eager)
+@KMixin<EntityBoundSoundInstance>(Side.Client, InitStrategy.Eager)
 abstract class EntityBoundSoundInstanceMixin(@Origin private val sound: EntityBoundSoundInstance) {
 
-    private var initialVolume: Float = sound.volume
-    private var initialPitch: Float = sound.pitch
-    private var fadeOutTicks: Int = ShutUpDeadEntitiesMod.FADE_OUT_TICKS
-    private var isFadingOut: Boolean = false
+    private var initialVolume = sound.volume
+    private var initialPitch = sound.pitch
+    private var fadeOutTicks = ShutUpDeadEntitiesMod.FADE_OUT_TICKS
+    private var isFadingOut = false
 
     @WrapOperation(
         method = ["tick"],

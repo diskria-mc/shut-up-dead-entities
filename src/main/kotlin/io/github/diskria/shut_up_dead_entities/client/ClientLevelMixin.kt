@@ -17,7 +17,6 @@ import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.tags.BlockTags
-import net.minecraft.tags.FluidTags
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.Level
@@ -27,19 +26,19 @@ import net.minecraft.world.level.block.RespawnAnchorBlock
 import net.minecraft.world.level.block.entity.BeaconBlockEntity
 import net.minecraft.world.level.block.entity.ConduitBlockEntity
 import net.minecraft.world.level.entity.EntityTypeTest
+import net.minecraft.world.level.material.LavaFluid
 import net.minecraft.world.level.material.WaterFluid
 import net.minecraft.world.phys.AABB
 import org.spongepowered.asm.mixin.injection.At
 
-@KMixin(ClientLevel::class, Side.Client)
+@KMixin<ClientLevel>(Side.Client)
 abstract class ClientLevelMixin(@Origin private val level: ClientLevel) {
 
     @WrapOperation(
         method = ["playSound"],
         at = [At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/sounds/SoundManager;play(Lnet/minecraft/client/resources/sounds/SoundInstance;)" +
-                $$"Lnet/minecraft/client/sounds/SoundEngine$PlayResult;"
+            target = $$"Lnet/minecraft/client/sounds/SoundManager;play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;"
         )]
     )
     fun interceptPlay(
@@ -140,9 +139,8 @@ abstract class ClientLevelMixin(@Origin private val level: ClientLevel) {
     companion object {
         private val SOUND_TO_BLOCK_PREDICATES: Map<String, (Level, BlockPos) -> Boolean> = mapOf(
             "block.water.ambient" to { level, pos ->
-                val state = level.getBlockState(pos)
-                val fluidState = state.fluidState
-                fluidState.`is`(FluidTags.WATER) && !fluidState.isSource && !fluidState.getValue(WaterFluid.FALLING)
+                val fluidState = level.getFluidState(pos)
+                fluidState.type is WaterFluid && !fluidState.isSource && !fluidState.isFalling
             },
             "block.fire.ambient" to { level, pos ->
                 level.getBlockState(pos).`is`(BlockTags.FIRE)
@@ -151,11 +149,8 @@ abstract class ClientLevelMixin(@Origin private val level: ClientLevel) {
                 CampfireBlock.isLitCampfire(level.getBlockState(pos))
             },
             "block.lava.ambient" to { level, pos ->
-                val state = level.getBlockState(pos)
-                if (state.fluidState.`is`(FluidTags.LAVA)) {
-                    val aboveState = level.getBlockState(pos.above())
-                    aboveState.isAir || !aboveState.isSolidRender
-                } else false
+                val fluidState = level.getFluidState(pos)
+                fluidState.type is LavaFluid && level.getBlockState(pos.above()).isAir
             },
             "block.portal.ambient" to { level, pos ->
                 level.getBlockState(pos).`is`(BlockTags.PORTALS)

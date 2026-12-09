@@ -8,9 +8,9 @@
     "diskria"
   ],
   "contact": {
-    "homepage": "https://modrinth.com/mod/shut_up_dead_entities",
-    "sources": "https://github.com/diskria-minecraft/shut_up_dead_entities",
-    "issues": "https://github.com/diskria-minecraft/shut_up_dead_entities/issues"
+    "homepage": "https://modrinth.com/mod/shut-up-dead-entities",
+    "sources": "https://github.com/diskria-minecraft/shut-up-dead-entities",
+    "issues": "https://github.com/diskria-minecraft/shut-up-dead-entities/issues"
   },
   "license": "MIT",
   "icon": "assets/shut_up_dead_entities/icon.png",
@@ -31,8 +31,8 @@
   ],
   "accessWidener": "shut_up_dead_entities.classtweaker",
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": ">=26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4",
     "java": ">=25",
     "fabric-language-kotlin": ">=1.13.12+kotlin.2.4.0"
   }
